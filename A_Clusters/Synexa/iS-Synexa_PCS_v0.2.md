@@ -351,3 +351,19 @@ Step 1 需完成以下产出：
 | 完整交接资料 | 在线承接基线、使用说明及接入验收记录三份docs；在线源码为业务演进主线，离线按明确提交和能力边界按需派生，不另养竞争版本 | docs/*_PYOM_v0.1-preview.1.md |
 
 PYOM与SFY是在同官网托管/数据库服务内的独立路由、表、账号和门禁，不是两个物理独立部署后台。已下载/打印正文不随退出收回。未实际换码、未配真实人员、未接库存/真实排班/工资/通知/微信快捷登录；真机、现场制度及容量未验。源码回写指定私有仓库需对应实际发布提交，准确地址待用户确认，不擅自新建或覆盖。回退基线875ced49e9cb6bb4f7e03946060eabef2666f736仅代码不自动回退DB。本次仅追加PCS单文件，ContextOS与Architecture启动blob保持只读。
+
+---
+## 项目实施增量｜PYOM FIX-01｜2026-11-30
+
+用户正式synexa.cn/pyom首次登记截图显示「PYOM请求来源不符」。沿用首期既有工程修复授权，仅修来源代理兼容，不修改账号密码、业务、权限、SFY、导航或DNS；历史Step0B保持，不改ContextOS或Architecture。
+
+| 名称 | 本轮事实与边界 | 稳定引用 |
+|---|---|---|
+| 正式错误诊断 | 正式synexa.cn及平台域匿名me正确Origin均403来源不符；预览同源200/null，正式原SFY同代理401正常未登录。旧PYOM只比较Origin.host与Host，漏外部转发域名兼容；未取得生产原始头快照，不声称读取实际内部Host值 | PYOM-FIX-01 |
+| 最小修复 | 直接Host同源预览保留；代理fallback仅三明确部署host、单字符串x-forwarded-host精确命中集合且等于canonical HTTPS Origin.host；跨站/same-site、未知/多值/端口/credentials及mutation缺Origin仍拒绝、no-store保持，不全局trust proxy | server/pyom/auth.ts |
+| 本轮验收 | 74安全项含于877全量通过/9既有危险SFY组skip，37文件通过1跳过；类型/build、17无凭证HTTP通过（3真实HTTPS预览，其余本地Express反代头模拟）。空登记只BAD_REQUEST不是注册成功；独立两文件diff审查未见明确新增P0/P1 | docs/正式来源修复_PYOM_FIX-01.md |
+| 保护与用户账号 | 278原跟踪仅auth/security/todo三份变化275份指纹保持，另增修复doc；原书/业务/schema/SFY/首页/主导航/依赖/DNS未改，不造号、不提交个人凭证、不猜/重设密码或触发错误密码桶；访问码/管理码保持 | PYOM-FIX-02 |
+| 修复提交与主源 | 功能检查点2590b043，完整提交2590b0433c551007b6313723555946aae2c32952与既有carefulxiao-cell/synexa-website main实核一致，无重复推送；同一在线主源，不另养版本 | 官网GitHub |
+| 发布状态 | 用户截图及平台部署成功说明上轮工作台已进入正式域名；本FIX-01仍待用户官网再次发布后正式API实核。静态包未变，不能用旧JS/CSS证明后端补丁上线；不把本次检查点当发布 | 固定synexa.cn/pyom/ |
+
+www.synexa.cn在sandbox尚不能解析，仅验证来源逻辑，未改DNS。浏览器CSRF边界不等于身份，非浏览器模拟头不因来源通过获得个人会话；账号及职责验证仍有效。本轮不重复首期业务/现场/真机/容量验收。限定PCS仅追加本节，完整历史保留，全局治理只读；代码回退1d287879c6bc7561f7dcf377ef43a3ed33b0aa24，不操作DB。
